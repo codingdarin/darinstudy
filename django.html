@@ -1,0 +1,1939 @@
+                        <div id="django-features" class="topic-detail">
+                            <div class="detail-title">Django의 특징과 장점</div>
+                            <div class="detail-content">
+                                Django는 <span class="highlight">Python</span> 기반의 강력한 웹 프레임워크로, "배터리 포함(Batteries Included)" 철학을 바탕으로 <strong>웹 개발에 필요한 거의 모든 기능</strong>을 기본 제공하는 것이 가장 큰 특징입니다.<br><br>
+                                <ul class="key-points">
+                                    <li><strong>빠른 개발:</strong> 관리 페이지, 인증, ORM 등 기본 제공</li>
+                                    <li><strong>보안 강화:</strong> SQL Injection, XSS, CSRF 등 주요 보안 위협 자동 방어</li>
+                                    <li><strong>확장성:</strong> 다양한 앱과 플러그인으로 손쉽게 기능 확장</li>
+                                    <li><strong>유지보수 용이:</strong> 명확한 구조와 설정, 풍부한 공식 문서</li>
+                                    <li><strong>대규모 서비스 검증:</strong> Instagram, Pinterest, YouTube 등에서 사용</li>
+                                </ul>
+                            </div>
+                            <div class="concept-box">
+                                <div class="concept-title">Django의 "배터리 포함" 예시</div>
+                                <ul class="key-points">
+                                    <li>관리자 페이지 자동 생성 (admin)</li>
+                                    <li>사용자 인증 시스템 (auth)</li>
+                                    <li>ORM(Object-Relational Mapping) 지원</li>
+                                    <li>폼 처리, 정적 파일 관리, 메시지 프레임워크 등</li>
+                                </ul>
+                            </div>
+                            <div class="code-block">
+<span class="comment"># 예시: 관리자 페이지 자동 생성</span>
+from django.contrib import admin
+from .models import Article
+admin.site.register(Article)
+
+<span class="comment"># 예시: 인증 시스템 활용</span>
+from django.contrib.auth import authenticate, login
+user = authenticate(username='ssafy', password='1234')
+if user:
+    login(request, user)
+                            </div>
+                            <div class="example-section">
+                                <div class="example-title">실전 예제: Django ORM으로 데이터 저장</div>
+                                <div class="code-block">
+<span class="comment"># models.py</span>
+from django.db import models
+class Post(models.Model):
+    title = models.CharField(max_length=100)
+    content = models.TextField()
+
+<span class="comment"># views.py</span>
+from .models import Post
+def create_post(request):
+    if request.method == 'POST':
+        Post.objects.create(title=request.POST['title'], content=request.POST['content'])
+        return redirect('success')
+    return render(request, 'create.html')
+                                </div>
+                            </div>
+                            <div class="concept-box" style="background:#fff3cd;border-color:#ffeeba;">
+                                <div class="concept-title">자주 만나는 에러 & 트러블슈팅</div>
+                                <ul class="key-points">
+                                    <li><strong>ModuleNotFoundError:</strong> 앱을 INSTALLED_APPS에 등록했는지 확인</li>
+                                    <li><strong>TemplateDoesNotExist:</strong> 템플릿 경로/이름 오타, templates 폴더 위치 확인</li>
+                                    <li><strong>IntegrityError:</strong> 모델 필드 제약조건(예: unique, null) 위반</li>
+                                </ul>
+                            </div>
+                            <div class="concept-box" style="background:#e2f0d9;border-color:#b7e1cd;">
+                                <div class="concept-title">핵심 용어 요약</div>
+                                <ul class="key-points">
+                                    <li><strong>ORM:</strong> 데이터베이스를 객체처럼 다루는 기술</li>
+                                    <li><strong>Admin:</strong> 관리자 페이지 자동 생성 기능</li>
+                                    <li><strong>MTV:</strong> Model-Template-View, Django의 구조</li>
+                                </ul>
+                            </div>
+                            <div class="concept-box" style="background:#f8d7da;border-color:#f5c6cb;">
+                                <div class="concept-title">미니 퀴즈</div>
+                                <ul class="key-points">
+                                    <li>Django에서 데이터베이스 테이블을 자동으로 생성/수정하는 명령어는?</li>
+                                    <li>관리자 페이지에 모델을 등록하려면 어떤 파일을 수정해야 할까요?</li>
+                                </ul>
+                            </div>
+                            </div>
+                        </div>
+                        <div id="dependency-management" class="topic-detail">
+                            <div class="detail-title">의존성 패키지 관리</div>
+                            <div class="detail-content">
+                                Python/Django 프로젝트에서는 <span class="highlight">requirements.txt</span> 파일로 <strong>필요한 패키지와 버전</strong>을 명확히 관리합니다.<br><br>
+                                <ul class="key-points">
+                                    <li>협업 시 환경 통일, 재현성 보장</li>
+                                    <li>서버 배포, 환경 복원 시 필수</li>
+                                    <li>가상환경과 함께 사용하면 더욱 안전</li>
+                                </ul>
+                            </div>
+                            <div class="concept-box">
+                                <div class="concept-title">requirements.txt 사용법</div>
+                                <ul class="key-points">
+                                    <li><span class="highlight">pip freeze > requirements.txt</span> : 현재 설치된 패키지 목록 저장</li>
+                                    <li><span class="highlight">pip install -r requirements.txt</span> : 목록에 맞춰 일괄 설치</li>
+                                </ul>
+                            </div>
+                            <div class="code-block">
+<span class="comment"># 패키지 목록 저장</span>
+pip freeze > requirements.txt
+
+<span class="comment"># 패키지 일괄 설치</span>
+pip install -r requirements.txt
+                            </div>
+                            <div class="example-section">
+                                <div class="example-title">실전 예제: 협업 환경 재현</div>
+                                <div class="code-block">
+<span class="comment"># 1. 패키지 목록 저장 (개발자 A)</span>
+pip freeze > requirements.txt
+
+<span class="comment"># 2. 다른 개발자/서버에서 동일 환경 구축</span>
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+                                </div>
+                            </div>
+                            <div class="concept-box" style="background:#fff3cd;border-color:#ffeeba;">
+                                <div class="concept-title">자주 만나는 에러 & 트러블슈팅</div>
+                                <ul class="key-points">
+                                    <li><strong>Could not find a version:</strong> requirements.txt의 패키지 버전 오타/호환성 확인</li>
+                                    <li><strong>pip install 실패:</strong> 가상환경 활성화 여부, 인터넷 연결 확인</li>
+                                </ul>
+                            </div>
+                            <div class="concept-box" style="background:#e2f0d9;border-color:#b7e1cd;">
+                                <div class="concept-title">핵심 용어 요약</div>
+                                <ul class="key-points">
+                                    <li><strong>requirements.txt:</strong> 프로젝트 의존성 목록 파일</li>
+                                    <li><strong>가상환경:</strong> 프로젝트별 독립 Python 환경</li>
+                                </ul>
+                            </div>
+                            <div class="concept-box" style="background:#f8d7da;border-color:#f5c6cb;">
+                                <div class="concept-title">미니 실습</div>
+                                <ul class="key-points">
+                                    <li>가상환경을 만들고, Django를 설치한 뒤, requirements.txt로 저장해보세요.</li>
+                                    <li>동료와 requirements.txt를 공유해 환경을 재현해보세요.</li>
+                                </ul>
+                            </div>
+                            </div>
+                        </div>
+                        <div id="request-response" class="topic-detail">
+                            <div class="detail-title">요청(Request)과 응답(Response)</div>
+                            <div class="detail-content">
+                                웹에서 <span class="highlight">클라이언트(브라우저)</span>가 서버에 <strong>요청(Request)</strong>을 보내면, 서버는 이를 처리해 <strong>응답(Response)</strong>을 돌려줍니다.<br><br>
+                                <strong>요청</strong>에는 주소(URL), 방식(GET/POST 등), 데이터(폼 입력 등)가 포함될 수 있습니다.<br>
+                                <strong>응답</strong>은 HTML, JSON, 파일 등 다양한 형태로 클라이언트에 전달됩니다.
+                            </div>
+                            <div class="flow-diagram">
+                                <span class="flow-step">브라우저</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">요청 (Request)</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">서버(View 함수)</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">응답 (Response)</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">브라우저 화면 표시</span>
+                            </div>
+                            <div class="concept-box">
+                                <div class="concept-title">Django에서의 요청/응답 처리</div>
+                                <ul class="key-points">
+                                    <li>클라이언트가 URL로 요청 → Django가 <strong>View 함수</strong> 호출</li>
+                                    <li>View 함수에서 <span class="highlight">request</span> 객체로 데이터 접근</li>
+                                    <li>처리 결과를 <span class="highlight">render()</span> 또는 <span class="highlight">HttpResponse()</span>로 응답</li>
+                                </ul>
+                            </div>
+                            <div class="code-block">
+<span class="comment"># 예시: GET 요청 처리</span>
+def hello(request):
+    name = request.GET.get('name', '익명')
+    return render(request, 'hello.html', {'name': name})
+
+<span class="comment"># 예시: POST 요청 처리</span>
+def submit(request):
+    if request.method == 'POST':
+        data = request.POST.get('data')
+        return HttpResponse(f'입력값: {data}')
+    return render(request, 'form.html')
+                            </div>
+                            <div class="example-section">
+                                <div class="example-title">실전 예제: 폼 제출과 응답</div>
+                                <div class="code-block">
+<span class="comment"># template.html</span>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="username">
+    <button type="submit">전송</button>
+</form>
+
+<span class="comment"># views.py</span>
+def greet(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        return render(request, 'greet.html', {'username': username})
+    return render(request, 'form.html')
+                                </div>
+                            </div>
+                            <div class="flow-diagram" style="background:#e2f0d9;">
+                                <span class="flow-step">브라우저</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">폼 입력/제출</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">서버(View)에서 처리</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">응답(새 HTML)</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">브라우저에 결과 표시</span>
+                            </div>
+                            <div class="concept-box" style="background:#fff3cd;border-color:#ffeeba;">
+                                <div class="concept-title">자주 만나는 에러 & 트러블슈팅</div>
+                                <ul class="key-points">
+                                    <li><strong>CSRF token missing:</strong> POST 폼에 {% csrf_token %} 추가 여부 확인</li>
+                                    <li><strong>405 Method Not Allowed:</strong> View에서 허용된 method(GET/POST) 확인</li>
+                                </ul>
+                            </div>
+                            <div class="concept-box" style="background:#e2f0d9;border-color:#b7e1cd;">
+                                <div class="concept-title">핵심 용어 요약</div>
+                                <ul class="key-points">
+                                    <li><strong>Request:</strong> 클라이언트가 서버에 보내는 정보/행동</li>
+                                    <li><strong>Response:</strong> 서버가 클라이언트에 돌려주는 결과</li>
+                                    <li><strong>POST/GET:</strong> HTTP 요청 방식</li>
+                                </ul>
+                            </div>
+                            <div class="concept-box" style="background:#f8d7da;border-color:#f5c6cb;">
+                                <div class="concept-title">미니 퀴즈</div>
+                                <ul class="key-points">
+                                    <li>폼에서 데이터를 안전하게 전송하려면 반드시 포함해야 하는 태그는?</li>
+                                    <li>GET과 POST 방식의 차이점을 설명해보세요.</li>
+                                </ul>
+                            </div>
+                            </div>
+                        </div>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSAFY Django 학습 가이드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        .progress-container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            background: #495057;
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .lesson-title {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .in-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .toggle-btn {
+            background: #495057;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn:hover {
+            background: #343a40;
+        }
+
+        .lesson-content {
+            display: none;
+        }
+
+        .lesson-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topic-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #495057;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #6c757d;
+        }
+
+        .topic-list {
+            list-style: none;
+        }
+
+        .topic-item {
+            background: #f8f9fa;
+            margin: 8px 0;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .topic-item:hover {
+            background: #e9ecef;
+            border-left-color: #495057;
+        }
+
+        .topic-item.active {
+            background: #e9ecef;
+            border-left-color: #495057;
+        }
+
+        .topic-title {
+            font-weight: 500;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .topic-description {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+
+        /* 모달 스타일 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(44, 62, 80, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 90vw;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+            padding: 40px 30px 30px 30px;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+        }
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 1.7rem;
+            color: #888;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .modal-content .detail-title {
+            margin-top: 0;
+        }
+        .topic-detail {
+            display: none;
+        }
+        .topic-detail.active {
+            display: block;
+        }
+
+        .detail-title {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .detail-content {
+            color: #495057;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            background: #495057;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            white-space: pre;
+            tab-size: 4;
+        }
+
+        .code-block .comment {
+            color: #a0aec0;
+            display: block;
+        }
+        .code-block .keyword {
+            color: #9f7aea;
+        }
+        .code-block .string {
+            color: #68d391;
+        }
+
+        .concept-box {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .concept-title {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .key-points {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .key-points li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #495057;
+        }
+
+        .key-points li:before {
+            content: "•";
+            color: #495057;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .quiz-section {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin-top: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e9ecef;
+        }
+
+        .quiz-title {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .quiz-item {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .quiz-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .quiz-options {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .quiz-options li {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-options li:hover {
+            background: #e9ecef;
+            border-color: #495057;
+        }
+
+        .quiz-options li.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .quiz-options li.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .example-section {
+            margin: 20px 0;
+        }
+
+        .example-title {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .flow-diagram {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .flow-step {
+            display: inline-block;
+            background: white;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+            font-size: 0.9rem;
+        }
+
+        .flow-arrow {
+            color: #6c757d;
+            margin: 0 10px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #6c757d;
+            margin-top: 60px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+        }
+
+        .nav-tabs {
+            display: flex;
+            border-bottom: 1px solid #e9ecef;
+            margin-bottom: 20px;
+        }
+
+        .nav-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6c757d;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-tab.active {
+            color: #2c3e50;
+            border-bottom-color: #495057;
+        }
+
+        .nav-tab:hover {
+            color: #495057;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Django 학습 가이드</h1>
+            <p>SSAFY 파이썬 비전공반 - 체계적인 Django 웹 개발 학습</p>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="progress-text" id="progress-text">학습 진도: 0/0 완료 (0%)</div>
+            </div>
+        </header>
+
+        <div id="modal-overlay" class="modal-overlay">
+            <div class="modal-content" id="modal-content">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <!-- 동적으로 상세 내용이 들어감 -->
+            </div>
+        </div>
+    <div class="lesson-grid" id="lesson-grid">
+            <!-- 1일차 수업 -->
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <h2 class="lesson-title">1일차: 웹 개발 기초 & 환경 설정</h2>
+                    <span class="status-badge completed">완료</span>
+                </div>
+                
+                <button class="toggle-btn" onclick="toggleContent('lesson1')">
+                    학습 내용 상세보기
+                </button>
+
+                <div id="lesson1" class="lesson-content">
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" onclick="showTab('day1-concepts', this)">핵심 개념</button>
+                        <button class="nav-tab" onclick="showTab('day1-practice', this)">실습 과정</button>
+                        <button class="nav-tab" onclick="showTab('day1-summary', this)">요약 정리</button>
+                    </div>
+
+                    <div id="day1-concepts" class="tab-content active">
+                        <div class="topic-section">
+                            <div class="section-title">웹 애플리케이션 기초</div>
+                            <div class="topic-list">
+                                <div class="topic-item" onclick="showDetail('web-concept')">
+                                    <div class="topic-title">클라이언트-서버 구조</div>
+                                    <div class="topic-description">웹 애플리케이션의 기본 동작 원리</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('request-response')">
+                                    <div class="topic-title">요청(Request)과 응답(Response)</div>
+                                    <div class="topic-description">HTTP 통신의 핵심 개념</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-section">
+                            <div class="section-title">Framework & Django</div>
+                            <div class="topic-list">
+                                <div class="topic-item" onclick="showDetail('framework-concept')">
+                                    <div class="topic-title">프레임워크의 필요성</div>
+                                    <div class="topic-description">개발 효율성을 높이는 도구</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('django-features')">
+                                    <div class="topic-title">Django의 특징과 장점</div>
+                                    <div class="topic-description">"배터리 포함" 철학과 강력한 기능들</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topic-section">
+                            <div class="section-title">개발 환경 관리</div>
+                            <div class="topic-list">
+                                <div class="topic-item" onclick="showDetail('virtual-env')">
+                                    <div class="topic-title">가상환경의 중요성</div>
+                                    <div class="topic-description">프로젝트별 독립적인 Python 환경</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('dependency-management')">
+                                    <div class="topic-title">의존성 패키지 관리</div>
+                                    <div class="topic-description">requirements.txt와 협업</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 상세 내용들 (모달로 이동) -->
+                        <div id="web-concept" class="topic-detail">
+                            <div class="detail-title">클라이언트-서버 구조</div>
+                            <div class="detail-content">
+                                웹 애플리케이션은 <span class="highlight">클라이언트(Frontend)</span>와 <span class="highlight">서버(Backend)</span>로 구성됩니다.
+                            </div>
+                            <div class="flow-diagram">
+                                <span class="flow-step">사용자 (브라우저)</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">요청 (Request)</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">서버 처리</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">응답 (Response)</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-step">화면 표시</span>
+                            </div>
+                            <div class="concept-box">
+                                <div class="concept-title">Frontend vs Backend</div>
+                                <ul class="key-points">
+                                    <li><strong>Frontend:</strong> 사용자가 직접 보고 조작하는 부분 (HTML, CSS, JavaScript)</li>
+                                    <li><strong>Backend:</strong> 데이터 처리와 비즈니스 로직을 담당하는 부분 (Python, Django)</li>
+                                    <li><strong>API:</strong> Frontend와 Backend를 연결하는 인터페이스</li>
+                                </ul>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-title">실생활 예시 - 인스타그램</div>
+                                <div class="code-block">
+<span class="comment"># Frontend (사용자가 보는 것)</span>
+- 예쁜 사진들이 나열된 피드
+- 좋아요 버튼과 댓글 입력창
+- 프로필 페이지 UI
+
+<span class="comment"># Backend (보이지 않는 처리)</span>
+- 사진 데이터 저장 및 관리
+- 좋아요 수 계산 및 업데이트
+- 사용자 인증 및 권한 관리
+- 추천 알고리즘 실행
+                                </div>
+                            </div>
+                        </div>
+                        <!-- DTL 4가지 문법, 템플릿 상속, URL 네임스페이스 등 추가 상세 내용 -->
+                        <div id="dtl-4syntax" class="topic-detail">
+                            <div class="detail-title">DTL 4가지 문법</div>
+                            <div class="detail-content">
+                                <ul class="key-points">
+                                    <li><strong>1. 변수 ({{ }})</strong> : View에서 전달한 데이터 출력</li>
+                                    <li><strong>2. 태그 ({% %})</strong> : 조건문, 반복문, URL, 정적파일 등 제어</li>
+                                    <li><strong>3. 필터 (|)</strong> : 데이터 변환, 예) <span class="highlight">{{ name|upper }}</span></li>
+                                    <li><strong>4. 주석 ({# #})</strong> : 템플릿 내 주석, HTML에 출력되지 않음</li>
+                                </ul>
+                                <div class="code-block">
+<span class="comment"># 변수</span>
+{{ name }}
+<span class="comment"># 태그</span>
+{% if user %} ... {% endif %}
+<span class="comment"># 필터</span>
+{{ name|upper }}
+<span class="comment"># 주석</span>
+{# 이 부분은 주석입니다 #}
+                                </div>
+                            </div>
+                        </div>
+                        <div id="template-inheritance-detail" class="topic-detail">
+                            <div class="detail-title">템플릿 상속</div>
+                            <div class="detail-content">
+                                <ul class="key-points">
+                                    <li><strong>부모 템플릿</strong>에서 공통 레이아웃 정의 (<span class="highlight">base.html</span>)</li>
+                                    <li><strong>자식 템플릿</strong>에서 <span class="highlight">block</span> 영역만 재정의</li>
+                                    <li><strong>extends</strong>로 상속 선언</li>
+                                </ul>
+                                <div class="code-block">
+<span class="comment"># base.html</span>
+&lt;html&gt;
+&lt;body&gt;
+    {% block content %}기본 내용{% endblock %}
+&lt;/body&gt;
+&lt;/html&gt;
+<span class="comment"># child.html</span>
+{% extends "base.html" %}
+{% block content %}자식에서 내용 변경{% endblock %}
+                                </div>
+                            </div>
+                        </div>
+                        <div id="url-namespace-detail" class="topic-detail">
+                            <div class="detail-title">URL 네임스페이스</div>
+                            <div class="detail-content">
+                                <ul class="key-points">
+                                    <li>앱별로 <span class="highlight">app_name</span>을 지정해 URL 이름 충돌 방지</li>
+                                    <li>템플릿에서 <span class="highlight">{% url '앱이름:이름' %}</span> 형태로 사용</li>
+                                </ul>
+                                <div class="code-block">
+<span class="comment"># articles/urls.py</span>
+app_name = 'articles'
+urlpatterns = [
+    path('', views.index, name='index'),
+]
+<span class="comment"># template</span>
+&lt;a href="{% url 'articles:index' %}"&gt;게시판 홈&lt;/a&gt;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="framework-concept" class="topic-detail">
+                            <div class="detail-title">프레임워크의 필요성</div>
+                            <div class="detail-content">
+                                프레임워크는 <span class="highlight">자주 사용되는 기능들을 미리 구현해둔 코드 집합</span>입니다.
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">프레임워크 사용의 장점</div>
+                                <ul class="key-points">
+                                    <li><strong>개발 시간 단축:</strong> 반복적인 코드 작성을 줄임</li>
+                                    <li><strong>검증된 코드:</strong> 이미 많은 개발자들이 테스트한 안정적인 코드</li>
+                                    <li><strong>일관된 구조:</strong> 팀 개발 시 코딩 규칙 통일</li>
+                                    <li><strong>보안 강화:</strong> 일반적인 보안 취약점들을 미리 방어</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+<span class="comment"># 프레임워크 없이 직접 구현해야 할 것들</span>
+- 사용자 로그인/로그아웃 시스템
+- 데이터베이스 연결 및 쿼리 처리
+- URL 라우팅 (주소와 페이지 연결)
+- 보안 처리 (SQL 인젝션, CSRF 방어 등)
+- 세션 관리
+- 파일 업로드 처리
+
+<span class="comment"># Django 프레임워크 사용 시</span>
+from django.contrib.auth import authenticate, login
+from django.shortcuts import render
+
+<span class="keyword">def</span> <span class="string">user_login</span>(request):
+    <span class="comment"># 몇 줄의 코드로 안전한 로그인 구현!</span>
+    user = authenticate(username=username, password=password)
+    if user:
+        login(request, user)
+                            </div>
+                        </div>
+
+                        <div id="virtual-env" class="topic-detail">
+                            <div class="detail-title">가상환경의 중요성</div>
+                            <div class="detail-content">
+                                가상환경은 <span class="highlight">프로젝트별로 독립된 Python 환경</span>을 만들어줍니다.
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">가상환경이 필요한 이유</div>
+                                <ul class="key-points">
+                                    <li><strong>버전 충돌 방지:</strong> 프로젝트 A는 Django 3.2, 프로젝트 B는 Django 4.0 사용 가능</li>
+                                    <li><strong>깔끔한 관리:</strong> 프로젝트에 필요한 패키지만 설치</li>
+                                    <li><strong>이식성:</strong> 다른 컴퓨터에서도 동일한 환경 재현 가능</li>
+                                    <li><strong>안전성:</strong> 실험적인 패키지 설치 시 시스템에 영향 없음</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+<span class="comment"># 가상환경 생성부터 사용까지</span>
+<span class="comment"># 1. 가상환경 생성</span>
+python -m venv venv
+
+<span class="comment"># 2. 가상환경 활성화 (Windows)</span>
+venv\Scripts\activate
+
+<span class="comment"># 3. 가상환경 활성화 확인</span>
+<span class="comment"># 프롬프트 앞에 (venv) 표시됨</span>
+(venv) C:\myproject>
+
+<span class="comment"># 4. Django 설치</span>
+pip install django
+
+<span class="comment"># 5. 설치된 패키지 목록</span>
+pip freeze
+Django==4.2.7
+asgiref==3.7.2
+sqlparse==0.4.4
+
+<span class="comment"># 6. 작업 완료 후 비활성화</span>
+deactivate
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="day1-practice" class="tab-content">
+                        <div class="topic-section">
+                            <div class="section-title">실습 단계별 진행</div>
+                            
+                            <div class="concept-box">
+                                <div class="concept-title">1단계: 개발 환경 구축</div>
+                                <div class="code-block">
+<span class="comment"># 프로젝트 폴더 생성 및 이동</span>
+mkdir my_django_project
+cd my_django_project
+
+<span class="comment"># 가상환경 생성</span>
+python -m venv venv
+
+<span class="comment"># 가상환경 활성화</span>
+venv\Scripts\activate  <span class="comment"># Windows</span>
+source venv/bin/activate  <span class="comment"># Mac/Linux</span>
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">2단계: Django 설치 및 프로젝트 생성</div>
+                                <div class="code-block">
+<span class="comment"># Django 설치</span>
+pip install django
+
+<span class="comment"># Django 버전 확인</span>
+django-admin --version
+
+<span class="comment"># 프로젝트 생성 (현재 폴더에)</span>
+django-admin startproject mysite .
+
+<span class="comment"># 생성된 구조 확인</span>
+mysite/
+├── manage.py
+└── mysite/
+    ├── __init__.py
+    ├── settings.py
+    ├── urls.py
+    ├── wsgi.py
+    └── asgi.py
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">3단계: 서버 실행 및 확인</div>
+                                <div class="code-block">
+<span class="comment"># 개발 서버 실행</span>
+python manage.py runserver
+
+<span class="comment"># 브라우저에서 확인</span>
+<span class="string">http://127.0.0.1:8000/</span>
+
+<span class="comment"># 서버 중지</span>
+<span class="keyword">Ctrl + C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="day1-summary" class="tab-content">
+                        <div class="concept-box">
+                            <div class="concept-title">핵심 개념 요약</div>
+                            <ul class="key-points">
+                                <li><strong>웹 애플리케이션:</strong> 클라이언트-서버 구조로 동작하는 프로그램</li>
+                                <li><strong>Django:</strong> Python 기반의 "배터리 포함" 웹 프레임워크</li>
+                                <li><strong>가상환경:</strong> 프로젝트별 독립적인 Python 실행 환경</li>
+                                <li><strong>의존성 관리:</strong> requirements.txt로 패키지 버전 관리</li>
+                            </ul>
+                        </div>
+
+                        <div class="concept-box">
+                            <div class="concept-title">중요한 명령어들</div>
+                            <div class="code-block">
+<span class="comment"># 가상환경 관련</span>
+python -m venv venv          <span class="comment"># 생성</span>
+venv\Scripts\activate        <span class="comment"># 활성화</span>
+deactivate                   <span class="comment"># 비활성화</span>
+
+<span class="comment"># Django 관련</span>
+pip install django          <span class="comment"># Django 설치</span>
+django-admin startproject name .  <span class="comment"># 프로젝트 생성</span>
+python manage.py runserver  <span class="comment"># 서버 실행</span>
+
+<span class="comment"># 패키지 관리</span>
+pip freeze > requirements.txt     <span class="comment"># 패키지 목록 저장</span>
+pip install -r requirements.txt   <span class="comment"># 패키지 일괄 설치</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2일차 수업 -->
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <h2 class="lesson-title">2일차: Template System & URL 관리</h2>
+                    <span class="status-badge completed">완료</span>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleContent('lesson2')">
+                    학습 내용 상세보기
+                </button>
+
+                <div id="lesson2" class="lesson-content">
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" onclick="showTab('day2-template', this)">Template System</button>
+                        <button class="nav-tab" onclick="showTab('day2-forms', this)">Forms & 요청응답</button>
+                        <button class="nav-tab" onclick="showTab('day2-urls', this)">URL 관리</button>
+                    </div>
+
+                    <div id="day2-template" class="tab-content active">
+                        <div class="topic-section">
+                            <div class="section-title">Django Template System</div>
+                            <div class="topic-list">
+                                <div class="topic-item" onclick="showDetail('template-concept')">
+                                    <div class="topic-title">템플릿 시스템의 역할</div>
+                                    <div class="topic-description">로직과 표현의 분리, 동적 웹페이지 생성</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('dtl-syntax')">
+                                    <div class="topic-title">DTL 문법 완전 정복</div>
+                                    <div class="topic-description">변수, 태그, 필터, 주석의 모든 것</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('template-inheritance')">
+                                    <div class="topic-title">템플릿 상속</div>
+                                    <div class="topic-description">코드 재사용과 일관된 레이아웃 관리</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Template System 상세 내용 -->
+                        <div id="template-concept" class="topic-detail">
+                            <div class="detail-title">Django Template System</div>
+                            <div class="detail-content">
+                                템플릿 시스템은 <span class="highlight">데이터와 HTML을 결합하여 동적 웹페이지를 생성</span>하는 Django의 핵심 기능입니다.
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">로직과 표현의 분리</div>
+                                <ul class="key-points">
+                                    <li><strong>View (로직):</strong> 데이터 처리, 계산, 비즈니스 규칙</li>
+                                    <li><strong>Template (표현):</strong> HTML 구조, 디자인, 사용자 인터페이스</li>
+                                    <li><strong>장점:</strong> 개발자와 디자이너의 역할 분담, 유지보수성 향상</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+<span class="comment"># views.py - 로직 담당</span>
+<span class="keyword">def</span> <span class="string">profile</span>(request):
+    user_data = {
+        <span class="string">'name'</span>: <span class="string">'김싸피'</span>,
+        <span class="string">'age'</span>: 25,
+        <span class="string">'hobbies'</span>: [<span class="string">'코딩'</span>, <span class="string">'독서'</span>, <span class="string">'영화감상'</span>],
+        <span class="string">'is_student'</span>: True
+    }
+    return render(request, <span class="string">'profile.html'</span>, user_data)
+
+<span class="comment"># template - 표현 담당</span>
+&lt;h1&gt;{{ name }}님의 프로필&lt;/h1&gt;
+&lt;p&gt;나이: {{ age }}세&lt;/p&gt;
+{% if is_student %}
+    &lt;p&gt;🎓 학생입니다&lt;/p&gt;
+{% endif %}
+                            </div>
+                        </div>
+
+                        <div id="dtl-syntax" class="topic-detail">
+                            <div class="detail-title">DTL (Django Template Language) 완전 분석</div>
+                            
+                            <div class="concept-box">
+                                <div class="concept-title">1. Variables (변수) - {{ }}</div>
+                                <div class="code-block">
+<span class="comment"># View에서 전달한 데이터 출력</span>
+{{ name }}              <span class="comment"># 문자열</span>
+{{ age }}               <span class="comment"># 숫자</span>
+{{ user.email }}        <span class="comment"># 객체 속성</span>
+{{ items.0 }}           <span class="comment"># 리스트 첫 번째 요소</span>
+{{ dict.key }}          <span class="comment"># 딕셔너리 값</span>
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">2. Tags (태그) - {% %}</div>
+                                <div class="code-block">
+<span class="comment"># 조건문</span>
+{% if user.is_authenticated %}
+    &lt;p&gt;로그인된 사용자&lt;/p&gt;
+{% elif user.is_anonymous %}
+    &lt;p&gt;익명 사용자&lt;/p&gt;
+{% else %}
+    &lt;p&gt;기타&lt;/p&gt;
+{% endif %}
+
+<span class="comment"># 반복문</span>
+{% for item in items %}
+    &lt;li&gt;{{ item }} ({{ forloop.counter }}번째)&lt;/li&gt;
+{% empty %}
+    &lt;li&gt;항목이 없습니다&lt;/li&gt;
+{% endfor %}
+
+<span class="comment"># URL 생성</span>
+{% url 'articles:detail' article.pk %}
+
+<span class="comment"># 정적 파일</span>
+{% load static %}
+{% static 'css/style.css' %}
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">3. Filters (필터) - |</div>
+                                <div class="code-block">
+<span class="comment"># 문자열 조작</span>
+{{ name|upper }}           <span class="comment"># 대문자</span>
+{{ name|lower }}           <span class="comment"># 소문자</span>
+{{ name|title }}           <span class="comment"># 제목 형식</span>
+{{ text|truncatewords:10 }} <span class="comment"># 10단어로 자르기</span>
+
+<span class="comment"># 숫자 및 날짜</span>
+{{ number|floatformat:2 }}  <span class="comment"># 소수점 2자리</span>
+{{ date|date:"Y-m-d" }}     <span class="comment"># 날짜 형식</span>
+{{ datetime|timesince }}    <span class="comment"># 경과 시간</span>
+
+<span class="comment"># 리스트 조작</span>
+{{ items|length }}          <span class="comment"># 개수</span>
+{{ items|first }}           <span class="comment"># 첫 번째</span>
+{{ items|last }}            <span class="comment"># 마지막</span>
+{{ items|join:", " }}       <span class="comment"># 쉼표로 연결</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="template-inheritance" class="topic-detail">
+                            <div class="detail-title">템플릿 상속 마스터하기</div>
+                            
+                            <div class="concept-box">
+                                <div class="concept-title">상속의 핵심 개념</div>
+                                <ul class="key-points">
+                                    <li><strong>부모 템플릿:</strong> 공통 레이아웃과 구조 정의</li>
+                                    <li><strong>자식 템플릿:</strong> 특정 내용만 재정의</li>
+                                    <li><strong>block:</strong> 교체 가능한 영역 정의</li>
+                                    <li><strong>extends:</strong> 부모 템플릿 상속 선언</li>
+                                </ul>
+                            </div>
+
+                            <div class="example-section">
+                                <div class="example-title">실전 예제: 블로그 사이트</div>
+                                <div class="code-block">
+<span class="comment"># base.html - 부모 템플릿</span>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;{% block title %}기본 제목{% endblock %}&lt;/title&gt;
+    &lt;link rel="stylesheet" href="{% static 'css/style.css' %}"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        {% block header %}
+            &lt;nav&gt;홈 | 글쓰기 | 로그인&lt;/nav&gt;
+        {% endblock %}
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        {% block content %}
+            &lt;p&gt;내용이 없습니다.&lt;/p&gt;
+        {% endblock %}
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        {% block footer %}
+            &lt;p&gt;&copy; 2024 My Blog&lt;/p&gt;
+        {% endblock %}
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+<span class="comment"># article_list.html - 자식 템플릿</span>
+{% extends "base.html" %}
+
+{% block title %}글 목록 - My Blog{% endblock %}
+
+{% block content %}
+    &lt;h1&gt;최신 글&lt;/h1&gt;
+    {% for article in articles %}
+        &lt;article&gt;
+            &lt;h2&gt;{{ article.title }}&lt;/h2&gt;
+            &lt;p&gt;{{ article.summary }}&lt;/p&gt;
+            &lt;small&gt;{{ article.created_at|date:"Y-m-d" }}&lt;/small&gt;
+        &lt;/article&gt;
+    {% endfor %}
+{% endblock %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="day2-forms" class="tab-content">
+                        <div class="topic-section">
+                            <div class="section-title">HTML Forms & 요청/응답</div>
+                            <div class="topic-list">
+                                <div class="topic-item" onclick="showDetail('form-basics')">
+                                    <div class="topic-title">HTML Form 기초</div>
+                                    <div class="topic-description">사용자 입력을 받는 핵심 요소</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('get-vs-post')">
+                                    <div class="topic-title">GET vs POST 완전 이해</div>
+                                    <div class="topic-description">언제 무엇을 사용해야 하는가</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('form-processing')">
+                                    <div class="topic-title">Django에서 Form 처리</div>
+                                    <div class="topic-description">View에서 데이터 받기와 처리</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="form-basics" class="topic-detail">
+                            <div class="detail-title">HTML Form 완전 분석</div>
+                            
+                            <div class="concept-box">
+                                <div class="concept-title">Form의 핵심 속성들</div>
+                                <ul class="key-points">
+                                    <li><strong>action:</strong> 데이터를 보낼 URL (비어있으면 현재 페이지)</li>
+                                    <li><strong>method:</strong> 전송 방식 (GET/POST)</li>
+                                    <li><strong>name:</strong> 서버에서 데이터를 구분하는 키</li>
+                                    <li><strong>type:</strong> 입력 필드의 종류 결정</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+<span class="comment"># 기본 Form 구조</span>
+&lt;form action="{% url 'articles:create' %}" method="POST"&gt;
+    {% csrf_token %}
+    
+    <span class="comment"># 텍스트 입력</span>
+    &lt;label for="title"&gt;제목:&lt;/label&gt;
+    &lt;input type="text" id="title" name="title" required&gt;
+    
+    <span class="comment"># 여러 줄 텍스트</span>
+    &lt;label for="content"&gt;내용:&lt;/label&gt;
+    &lt;textarea id="content" name="content" rows="5"&gt;&lt;/textarea&gt;
+    
+    <span class="comment"># 선택 옵션</span>
+    &lt;label for="category"&gt;카테고리:&lt;/label&gt;
+    &lt;select id="category" name="category"&gt;
+        &lt;option value="tech"&gt;기술&lt;/option&gt;
+        &lt;option value="life"&gt;일상&lt;/option&gt;
+    &lt;/select&gt;
+    
+    <span class="comment"># 체크박스</span>
+    &lt;input type="checkbox" id="public" name="public" checked&gt;
+    &lt;label for="public"&gt;공개글&lt;/label&gt;
+    
+    &lt;button type="submit"&gt;작성하기&lt;/button&gt;
+&lt;/form&gt;
+                            </div>
+                        </div>
+
+                        <div id="get-vs-post" class="topic-detail">
+                            <div class="detail-title">GET vs POST 방식 비교</div>
+                            
+                            <div class="flow-diagram">
+                                <div style="margin-bottom: 20px;">
+                                    <strong>GET 방식 흐름</strong><br>
+                                    <span class="flow-step">Form 작성</span>
+                                    <span class="flow-arrow">→</span>
+                                    <span class="flow-step">URL에 데이터 추가</span>
+                                    <span class="flow-arrow">→</span>
+                                    <span class="flow-step">서버 전송</span>
+                                </div>
+                                <div>
+                                    <strong>POST 방식 흐름</strong><br>
+                                    <span class="flow-step">Form 작성</span>
+                                    <span class="flow-arrow">→</span>
+                                    <span class="flow-step">HTTP Body에 데이터</span>
+                                    <span class="flow-arrow">→</span>
+                                    <span class="flow-step">서버 전송</span>
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">GET 방식 특징</div>
+                                <ul class="key-points">
+                                    <li><strong>URL 표시:</strong> ?name=값&age=25 형태로 노출</li>
+                                    <li><strong>북마크 가능:</strong> URL 저장하여 재방문 가능</li>
+                                    <li><strong>길이 제한:</strong> URL 최대 길이 제한 (브라우저별 차이)</li>
+                                    <li><strong>사용 사례:</strong> 검색, 필터링, 페이징</li>
+                                </ul>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">POST 방식 특징</div>
+                                <ul class="key-points">
+                                    <li><strong>데이터 숨김:</strong> URL에 노출되지 않음</li>
+                                    <li><strong>크기 제한 없음:</strong> 대용량 데이터 전송 가능</li>
+                                    <li><strong>보안성:</strong> 민감한 정보 전송에 적합</li>
+                                    <li><strong>사용 사례:</strong> 로그인, 회원가입, 글 작성, 파일 업로드</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+<span class="comment"># GET 방식 예제 - 검색</span>
+&lt;form method="GET"&gt;
+    &lt;input type="text" name="q" placeholder="검색어"&gt;
+    &lt;button type="submit"&gt;검색&lt;/button&gt;
+&lt;/form&gt;
+<span class="comment"># 결과 URL: /search/?q=django</span>
+
+<span class="comment"># POST 방식 예제 - 회원가입</span>
+&lt;form method="POST"&gt;
+    {% csrf_token %}
+    &lt;input type="email" name="email" placeholder="이메일"&gt;
+    &lt;input type="password" name="password" placeholder="비밀번호"&gt;
+    &lt;button type="submit"&gt;가입하기&lt;/button&gt;
+&lt;/form&gt;
+<span class="comment"># 결과 URL: /signup/ (데이터는 숨겨짐)</span>
+                            </div>
+                        </div>
+
+                        <div id="form-processing" class="topic-detail">
+                            <div class="detail-title">Django View에서 Form 데이터 처리</div>
+                            
+                            <div class="code-block">
+<span class="comment"># views.py - Form 처리 패턴</span>
+<span class="keyword">def</span> <span class="string">contact</span>(request):
+    if request.method == <span class="string">'POST'</span>:
+        <span class="comment"># POST 데이터 처리</span>
+        name = request.POST.get(<span class="string">'name'</span>)
+        email = request.POST.get(<span class="string">'email'</span>)
+        message = request.POST.get(<span class="string">'message'</span>)
+        
+        <span class="comment"># 데이터 검증</span>
+        if name and email and message:
+            <span class="comment"># 데이터베이스 저장 로직</span>
+            Contact.objects.create(
+                name=name,
+                email=email, 
+                message=message
+            )
+            return redirect(<span class="string">'success'</span>)
+        else:
+            <span class="comment"># 에러 처리</span>
+            context = {<span class="string">'error'</span>: <span class="string">'모든 필드를 입력해주세요'</span>}
+            return render(request, <span class="string">'contact.html'</span>, context)
+    
+    else:
+        <span class="comment"># GET 요청 - 빈 폼 표시</span>
+        return render(request, <span class="string">'contact.html'</span>)
+
+<span class="comment"># GET 데이터 처리 예제</span>
+<span class="keyword">def</span> <span class="string">search</span>(request):
+    query = request.GET.get(<span class="string">'q'</span>, <span class="string">''</span>)  <span class="comment"># 기본값 빈 문자열</span>
+    
+    if query:
+        results = Article.objects.filter(title__contains=query)
+    else:
+        results = []
+    
+    context = {
+        <span class="string">'query'</span>: query,
+        <span class="string">'results'</span>: results
+    }
+    return render(request, <span class="string">'search.html'</span>, context)
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">CSRF Token의 중요성</div>
+                                <ul class="key-points">
+                                    <li><strong>CSRF 공격 방어:</strong> 악의적인 사이트에서의 요청 차단</li>
+                                    <li><strong>Django 기본 보안:</strong> POST 방식에서 필수</li>
+                                    <li><strong>자동 생성:</strong> {% csrf_token %} 태그로 간단 추가</li>
+                                    <li><strong>검증 과정:</strong> Django가 자동으로 토큰 유효성 검사</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="day2-urls" class="tab-content">
+                        <div class="topic-section">
+                            <div class="section-title">Django URL 관리</div>
+                            <div class="topic-list">
+                                <div class="topic-item" onclick="showDetail('variable-routing')">
+                                    <div class="topic-title">Variable Routing</div>
+                                    <div class="topic-description">동적 URL 처리와 매개변수 전달</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('url-naming')">
+                                    <div class="topic-title">URL 이름 지정과 역참조</div>
+                                    <div class="topic-description">하드코딩 방지와 유지보수성</div>
+                                </div>
+                                <div class="topic-item" onclick="showDetail('url-namespace')">
+                                    <div class="topic-title">URL 네임스페이스</div>
+                                    <div class="topic-description">앱별 URL 구분과 충돌 방지</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="variable-routing" class="topic-detail">
+                            <div class="detail-title">Variable Routing 완전 정복</div>
+                            
+                            <div class="concept-box">
+                                <div class="concept-title">Variable Routing이 필요한 이유</div>
+                                <div class="code-block">
+<span class="comment"># 비효율적인 방법</span>
+path(<span class="string">'user/1/'</span>, views.user_1),
+path(<span class="string">'user/2/'</span>, views.user_2),
+path(<span class="string">'user/3/'</span>, views.user_3),
+<span class="comment"># ... 사용자마다 URL과 View 함수 필요 😱</span>
+
+<span class="comment"># Variable Routing 사용</span>
+path(<span class="string">'user/&lt;int:user_id&gt;/'</span>, views.user_detail),
+<span class="comment"># 하나의 패턴으로 모든 사용자 처리 ✨</span>
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">주요 Path Converter 타입</div>
+                                <ul class="key-points">
+                                    <li><strong>int:</strong> 양의 정수 (1, 2, 100)</li>
+                                    <li><strong>str:</strong> 문자열, 기본값 (hello, django-tutorial)</li>
+                                    <li><strong>slug:</strong> 슬러그 형태 (hello-world, my_blog_post)</li>
+                                    <li><strong>uuid:</strong> UUID 형태 (550e8400-e29b-41d4-a716-446655440000)</li>
+                                    <li><strong>path:</strong> 슬래시 포함 경로 (some/nested/path)</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+<span class="comment"># urls.py - 다양한 Variable Routing 예제</span>
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    <span class="comment"># 정수 매개변수</span>
+    path(<span class="string">'article/&lt;int:pk&gt;/'</span>, views.article_detail),
+    path(<span class="string">'user/&lt;int:user_id&gt;/profile/'</span>, views.user_profile),
+    
+    <span class="comment"># 문자열 매개변수</span>
+    path(<span class="string">'category/&lt;str:category_name&gt;/'</span>, views.category_list),
+    path(<span class="string">'tag/&lt;slug:tag_name&gt;/'</span>, views.tag_articles),
+    
+    <span class="comment"># 복합 매개변수</span>
+    path(<span class="string">'user/&lt;int:user_id&gt;/post/&lt;int:post_id&gt;/'</span>, views.user_post),
+    path(<span class="string">'&lt;int:year&gt;/&lt;int:month&gt;/&lt;int:day&gt;/'</span>, views.daily_posts),
+]
+
+<span class="comment"># views.py - 매개변수 받기</span>
+<span class="keyword">def</span> <span class="string">article_detail</span>(request, pk):
+    article = Article.objects.get(pk=pk)
+    return render(request, <span class="string">'detail.html'</span>, {<span class="string">'article'</span>: article})
+
+<span class="keyword">def</span> <span class="string">user_post</span>(request, user_id, post_id):
+    user = User.objects.get(id=user_id)
+    post = Post.objects.get(id=post_id, author=user)
+    return render(request, <span class="string">'user_post.html'</span>, {
+        <span class="string">'user'</span>: user, 
+        <span class="string">'post'</span>: post
+    })
+                            </div>
+                        </div>
+
+                        <div id="url-naming" class="topic-detail">
+                            <div class="detail-title">URL 이름 지정과 역참조</div>
+                            
+                            <div class="concept-box">
+                                <div class="concept-title">하드코딩의 문제점</div>
+                                <div class="code-block">
+<span class="comment"># 문제가 있는 하드코딩 방식</span>
+&lt;a href="/articles/1/"&gt;첫 번째 글&lt;/a&gt;
+&lt;a href="/user/profile/123/"&gt;사용자 프로필&lt;/a&gt;
+
+<span class="comment"># URL 패턴이 변경되면?</span>
+<span class="comment"># /articles/ → /posts/ 로 변경</span>
+<span class="comment"># 모든 템플릿을 수정해야 함! 😱</span>
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">URL 이름 지정의 해결책</div>
+                                <div class="code-block">
+<span class="comment"># urls.py - URL에 이름 붙이기</span>
+urlpatterns = [
+    path(<span class="string">''</span>, views.index, name=<span class="string">'index'</span>),
+    path(<span class="string">'&lt;int:pk&gt;/'</span>, views.detail, name=<span class="string">'detail'</span>),
+    path(<span class="string">'create/'</span>, views.create, name=<span class="string">'create'</span>),
+    path(<span class="string">'&lt;int:pk&gt;/update/'</span>, views.update, name=<span class="string">'update'</span>),
+    path(<span class="string">'&lt;int:pk&gt;/delete/'</span>, views.delete, name=<span class="string">'delete'</span>),
+]
+
+<span class="comment"># template - URL 태그 사용</span>
+&lt;a href="{% url 'detail' article.pk %}"&gt;{{ article.title }}&lt;/a&gt;
+&lt;a href="{% url 'update' article.pk %}"&gt;수정&lt;/a&gt;
+&lt;a href="{% url 'delete' article.pk %}"&gt;삭제&lt;/a&gt;
+
+<span class="comment"># views.py - redirect에서 사용</span>
+from django.shortcuts import redirect
+
+<span class="keyword">def</span> <span class="string">create_article</span>(request):
+    <span class="comment"># 글 생성 로직</span>
+    return redirect(<span class="string">'detail'</span>, pk=article.pk)
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">URL 역참조의 장점</div>
+                                <ul class="key-points">
+                                    <li><strong>유지보수성:</strong> URL 패턴 변경 시 코드 수정 불필요</li>
+                                    <li><strong>가독성:</strong> 의미있는 이름으로 URL 의도 파악</li>
+                                    <li><strong>안정성:</strong> 잘못된 이름 사용 시 에러로 조기 발견</li>
+                                    <li><strong>재사용성:</strong> 여러 곳에서 동일한 이름으로 참조</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div id="url-namespace" class="topic-detail">
+                            <div class="detail-title">URL 네임스페이스로 충돌 방지</div>
+                            
+                            <div class="concept-box">
+                                <div class="concept-title">네임스페이스가 필요한 이유</div>
+                                <div class="code-block">
+<span class="comment"># 문제 상황: 여러 앱에서 같은 URL 이름 사용</span>
+<span class="comment"># articles/urls.py</span>
+path(<span class="string">''</span>, views.index, name=<span class="string">'index'</span>)
+
+<span class="comment"># blog/urls.py</span>
+path(<span class="string">''</span>, views.index, name=<span class="string">'index'</span>)
+
+<span class="comment"># template에서 사용 시</span>
+{% url 'index' %}  <span class="comment"># 어떤 앱의 index인지 모호! 😕</span>
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">app_name으로 네임스페이스 분리</div>
+                                <div class="code-block">
+<span class="comment"># articles/urls.py</span>
+from django.urls import path
+from . import views
+
+app_name = <span class="string">'articles'</span>  <span class="comment"># 네임스페이스 설정</span>
+urlpatterns = [
+    path(<span class="string">''</span>, views.index, name=<span class="string">'index'</span>),
+    path(<span class="string">'&lt;int:pk&gt;/'</span>, views.detail, name=<span class="string">'detail'</span>),
+]
+
+<span class="comment"># blog/urls.py</span>
+from django.urls import path
+from . import views
+
+app_name = <span class="string">'blog'</span>  <span class="comment"># 다른 네임스페이스</span>
+urlpatterns = [
+    path(<span class="string">''</span>, views.index, name=<span class="string">'index'</span>),
+    path(<span class="string">'&lt;int:pk&gt;/'</span>, views.detail, name=<span class="string">'detail'</span>),
+]
+
+<span class="comment"># template에서 네임스페이스 사용</span>
+&lt;a href="{% url 'articles:index' %}"&gt;게시판 홈&lt;/a&gt;
+&lt;a href="{% url 'blog:index' %}"&gt;블로그 홈&lt;/a&gt;
+&lt;a href="{% url 'articles:detail' article.pk %}"&gt;게시글 상세&lt;/a&gt;
+
+<span class="comment"># views.py에서도 사용</span>
+return redirect(<span class="string">'articles:index'</span>)
+                                </div>
+                            </div>
+
+                            <div class="concept-box">
+                                <div class="concept-title">대규모 프로젝트 URL 구조 예시</div>
+                                <div class="code-block">
+<span class="comment"># 메인 프로젝트 urls.py</span>
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path(<span class="string">'admin/'</span>, admin.site.urls),
+    path(<span class="string">'articles/'</span>, include(<span class="string">'articles.urls'</span>)),
+    path(<span class="string">'accounts/'</span>, include(<span class="string">'accounts.urls'</span>)),
+    path(<span class="string">'shop/'</span>, include(<span class="string">'shop.urls'</span>)),
+    path(<span class="string">'api/v1/'</span>, include(<span class="string">'api.urls'</span>)),
+]
+
+<span class="comment"># 각 앱의 독립적인 URL 관리</span>
+<span class="comment"># articles: 게시판 기능</span>
+<span class="comment"># accounts: 사용자 관리</span>
+<span class="comment"># shop: 쇼핑몰 기능</span>
+<span class="comment"># api: REST API</span>
+
+<span class="comment"># 네임스페이스 사용 예시</span>
+{% url 'articles:create' %}     <span class="comment"># /articles/create/</span>
+{% url 'accounts:login' %}      <span class="comment"># /accounts/login/</span>
+{% url 'shop:product_list' %}   <span class="comment"># /shop/products/</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 퀴즈 섹션 -->
+        <div class="quiz-section">
+            <h2 class="quiz-title">학습 확인 퀴즈</h2>
+            
+            <div class="quiz-item">
+                <div class="quiz-question">
+                    Q1. Django Template System의 핵심 철학은 무엇인가요?
+                </div>
+                <ul class="quiz-options">
+                    <li onclick="selectAnswer(this, false)">성능과 속도의 최적화</li>
+                    <li onclick="selectAnswer(this, true)">로직과 표현의 분리</li>
+                    <li onclick="selectAnswer(this, false)">데이터베이스 연동 최적화</li>
+                    <li onclick="selectAnswer(this, false)">보안 강화</li>
+                </ul>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">
+                    Q2. POST 방식의 form에서 반드시 포함해야 하는 Django 태그는?
+                </div>
+                <ul class="quiz-options">
+                    <li onclick="selectAnswer(this, false)">{% load static %}</li>
+                    <li onclick="selectAnswer(this, true)">{% csrf_token %}</li>
+                    <li onclick="selectAnswer(this, false)">{% url 'index' %}</li>
+                    <li onclick="selectAnswer(this, false)">{% extends 'base.html' %}</li>
+                </ul>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">
+                    Q3. Variable Routing에서 정수를 받는 올바른 문법은?
+                </div>
+                <ul class="quiz-options">
+                    <li onclick="selectAnswer(this, false)">path('user/{id}/', views.detail)</li>
+                    <li onclick="selectAnswer(this, true)">path('user/&lt;int:id&gt;/', views.detail)</li>
+                    <li onclick="selectAnswer(this, false)">path('user/&lt;id:int&gt;/', views.detail)</li>
+                    <li onclick="selectAnswer(this, false)">path('user/&lt;integer:id&gt;/', views.detail)</li>
+                </ul>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">
+                    Q4. 템플릿에서 네임스페이스를 사용한 URL 참조의 올바른 문법은?
+                </div>
+                <ul class="quiz-options">
+                    <li onclick="selectAnswer(this, false)">{% url articles.index %}</li>
+                    <li onclick="selectAnswer(this, true)">{% url 'articles:index' %}</li>
+                    <li onclick="selectAnswer(this, false)">{% url 'articles/index' %}</li>
+                    <li onclick="selectAnswer(this, false)">{% url articles:index %}</li>
+                </ul>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">
+                    Q5. DTL에서 변수를 대문자로 변환하는 올바른 문법은?
+                </div>
+                <ul class="quiz-options">
+                    <li onclick="selectAnswer(this, false)">{{ name.upper() }}</li>
+                    <li onclick="selectAnswer(this, true)">{{ name|upper }}</li>
+                    <li onclick="selectAnswer(this, false)">{{ upper(name) }}</li>
+                    <li onclick="selectAnswer(this, false)">{% upper name %}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🎯 학습 완료 체크리스트</h3>
+            <div style="text-align: left; max-width: 600px; margin: 20px auto;">
+                <div class="concept-box">
+                    <div class="concept-title">1일차 완료 항목</div>
+                    <ul class="key-points">
+                        <li>✅ 웹 애플리케이션의 클라이언트-서버 구조 이해</li>
+                        <li>✅ Django 프레임워크의 특징과 장점 파악</li>
+                        <li>✅ 가상환경 생성, 활성화, 비활성화</li>
+                        <li>✅ Django 프로젝트 생성 및 서버 실행</li>
+                        <li>✅ 의존성 패키지 관리 (requirements.txt)</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <div class="concept-title">2일차 완료 항목</div>
+                    <ul class="key-points">
+                        <li>✅ DTL 4가지 문법 (변수, 태그, 필터, 주석) 활용</li>
+                        <li>✅ 템플릿 상속으로 코드 재사용</li>
+                        <li>✅ HTML Form으로 GET/POST 요청 처리</li>
+                        <li>✅ Variable Routing으로 동적 URL 구현</li>
+                        <li>✅ URL 이름 지정과 네임스페이스 사용</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px;">
+                🚀 <strong>다음 학습 주제:</strong> Model과 데이터베이스, Django ORM<br>
+                💪 <strong>현재 진도:</strong> Django 기초 완료, 중급 단계 준비
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 진도 체크용: 레슨별 완료 상태 저장
+        const lessonStatus = {};
+        function toggleContent(lessonId) {
+            const content = document.getElementById(lessonId);
+            const isActive = content.classList.contains('active');
+            // 모든 레슨 내용 숨기기
+            document.querySelectorAll('.lesson-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // 클릭한 레슨만 토글
+            if (!isActive) {
+                content.classList.add('active');
+                // 진도 체크: 해당 레슨을 완료로 표시
+                lessonStatus[lessonId] = true;
+                updateProgress();
+                // 레슨 카드의 상태 뱃지 변경
+                const card = content.closest('.lesson-card');
+                if (card) {
+                    const badge = card.querySelector('.status-badge');
+                    if (badge) {
+                        badge.textContent = '완료';
+                        badge.classList.remove('in-progress');
+                        badge.classList.add('completed');
+                    }
+                }
+            }
+        }
+
+        // 진도 체크: 세부 토픽(모달) 클릭 + 퀴즈까지 모두 해야 100%
+        const topicStatus = {};
+        const quizStatus = {};
+        function updateProgress() {
+            // 세부 토픽(모달) 개수
+            const allTopics = document.querySelectorAll('.topic-detail').length;
+            const doneTopics = Object.keys(topicStatus).length;
+            // 퀴즈 개수
+            const allQuizzes = document.querySelectorAll('.quiz-item').length;
+            const doneQuizzes = Object.keys(quizStatus).length;
+            // 전체 합산
+            const total = allTopics + allQuizzes;
+            const done = doneTopics + doneQuizzes;
+            const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+            document.getElementById('progress-fill').style.width = percent + '%';
+            document.getElementById('progress-text').textContent = `학습 진도: ${done}/${total} 완료 (${percent}%)`;
+        }
+
+        function showTab(tabId, buttonElement) {
+            // 같은 레슨 내의 모든 탭 내용 숨기기
+            const parentCard = buttonElement.closest('.lesson-card');
+            parentCard.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 모든 탭 버튼 비활성화
+            parentCard.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 선택한 탭 활성화
+            document.getElementById(tabId).classList.add('active');
+            buttonElement.classList.add('active');
+        }
+
+
+        // 모달로 상세 내용 표시
+        function showDetail(detailId) {
+            // 상세 내용 HTML 가져오기
+            const detailElement = document.getElementById(detailId);
+            if (!detailElement) return;
+            // 모달 내용에 복사
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = '<button class="modal-close" onclick="closeModal()">&times;</button>' + detailElement.innerHTML;
+            document.getElementById('modal-overlay').classList.add('active');
+            // 진도 체크: 세부 토픽 열람 기록
+            topicStatus[detailId] = true;
+            updateProgress();
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('active');
+        }
+
+        // ESC로 닫기, 오버레이 클릭시 닫기
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+        document.getElementById('modal-overlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        function selectAnswer(element, isCorrect) {
+            // 같은 문제의 모든 옵션 초기화
+            const options = element.parentNode.querySelectorAll('li');
+            options.forEach(option => {
+                option.classList.remove('correct', 'wrong');
+                option.style.pointerEvents = 'none';
+            });
+
+            // 정답/오답 표시
+            if (isCorrect) {
+                element.classList.add('correct');
+                setTimeout(() => {
+                    alert('🎉 정답입니다! 잘 이해하고 계시네요.');
+                }, 100);
+            } else {
+                element.classList.add('wrong');
+                // 정답도 표시
+                options.forEach(option => {
+                    if (option.getAttribute('onclick').includes('true')) {
+                        option.classList.add('correct');
+                    }
+                });
+                setTimeout(() => {
+                    alert('❌ 아쉽게도 틀렸습니다. 정답을 확인해보세요!');
+                }, 100);
+            }
+            // 퀴즈 체크: 해당 퀴즈 완료로 기록
+            const quizIdx = Array.from(document.querySelectorAll('.quiz-item')).indexOf(element.closest('.quiz-item'));
+            if (quizIdx >= 0) quizStatus[quizIdx] = true;
+            // 3초 후 다시 클릭 가능하게
+            setTimeout(() => {
+                options.forEach(option => {
+                    option.style.pointerEvents = 'auto';
+                    option.classList.remove('correct', 'wrong');
+                });
+            }, 3000);
+            updateProgress();
+        }
+
+        // 페이지 로드 시 애니메이션
+        document.addEventListener('DOMContentLoaded', function() {
+            // 순차적으로 카드 표시
+            const cards = document.querySelectorAll('.lesson-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 300);
+            });
+            // 진도바/진도 텍스트 초기화
+            updateProgress();
+        });
+
+        // 스크롤 애니메이션
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.concept-box, .code-block');
+            elements.forEach(el => {
+                if (isElementInViewport(el) && !el.classList.contains('animated')) {
+                    el.classList.add('animated');
+                    el.style.animation = 'fadeIn 0.6s ease forwards';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
